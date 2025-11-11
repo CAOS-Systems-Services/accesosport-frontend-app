@@ -1,4 +1,5 @@
-import { Calendar, Users, TrendingUp, Clock, Link, MapPin, Plus } from "lucide-react";
+import Link from "next/link";
+import { Calendar, Users, TrendingUp, Clock, MapPin, Plus } from "lucide-react";
 
 import { EventStatus } from "@/lib/types";
 
