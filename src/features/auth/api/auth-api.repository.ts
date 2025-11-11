@@ -1,4 +1,5 @@
 import axios, { type AxiosInstance } from 'axios';
+import Cookies from 'js-cookie';
 
 import type { AuthRepository } from '../application/repositories/auth.repository';
 
@@ -40,12 +41,16 @@ export class AuthApiRepository implements AuthRepository {
         credentials
       );
 
-      return new User(
+      const user = new User(
         response.data.id,
         response.data.email,
         response.data.roles,
         response.data.token
       );
+
+      this.saveAuthData(user);
+
+      return user;
     } catch (error) {
       if (axios.isAxiosError(error)) {
         if (error.response?.status === 409) {
@@ -69,12 +74,16 @@ export class AuthApiRepository implements AuthRepository {
         credentials
       );
 
-      return new User(
+      const user = new User(
         response.data.id,
         response.data.email,
         response.data.roles,
         response.data.token
       );
+
+      this.saveAuthData(user);
+
+      return user;
     } catch (error) {
       if (axios.isAxiosError(error)) {
         if (error.response?.status === 401) {
@@ -93,6 +102,7 @@ export class AuthApiRepository implements AuthRepository {
       localStorage.removeItem('auth_token');
       localStorage.removeItem('user');
     }
+    Cookies.remove('auth_token', { path: '/' });
   }
 
   async getCurrentUser(): Promise<User | null> {
@@ -106,5 +116,28 @@ export class AuthApiRepository implements AuthRepository {
       }
     }
     return null;
+  }
+
+  private saveAuthData(user: User): void {
+    if (typeof window !== 'undefined') {
+      // localStorage
+      localStorage.setItem('auth_token', user.token);
+      localStorage.setItem(
+        'user',
+        JSON.stringify({
+          id: user.id,
+          email: user.email,
+          roles: user.roles,
+        })
+      );
+
+      // Cookie para middleware
+      Cookies.set('auth_token', user.token, {
+        expires: 7,
+        path: '/',
+        secure: true,
+        sameSite: 'Lax',
+      });
+    }
   }
 }

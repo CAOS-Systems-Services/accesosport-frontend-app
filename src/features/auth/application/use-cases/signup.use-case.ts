@@ -24,19 +24,6 @@ export class SignupUseCase {
     // Ejecutar registro
     const user = await this.authRepository.signup(credentials);
 
-    // Guardar token en localStorage
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('auth_token', user.token);
-      localStorage.setItem(
-        'user',
-        JSON.stringify({
-          id: user.id,
-          email: user.email,
-          roles: user.roles,
-        })
-      );
-    }
-
     return user;
   }
 }
