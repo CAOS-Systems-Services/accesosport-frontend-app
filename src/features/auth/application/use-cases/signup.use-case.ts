@@ -1,10 +1,10 @@
 import type { User } from '../../domain/entities/user.entity';
 import type { SignupCredentials } from '../../domain/types/auth.types';
 
-import type { AuthRepository } from '../repositories/auth.repository';
+import type { IAuthRepository } from '../../domain/repositories/auth.repository.interface';
 
 export class SignupUseCase {
-  constructor(private authRepository: AuthRepository) {}
+  constructor(private authRepository: IAuthRepository) {}
 
   async execute(credentials: SignupCredentials): Promise<User> {
     // Validaciones de negocio

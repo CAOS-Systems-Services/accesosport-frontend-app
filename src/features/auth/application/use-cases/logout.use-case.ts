@@ -1,7 +1,7 @@
-import type { AuthRepository } from '../repositories/auth.repository';
+import type { IAuthRepository } from '../../domain/repositories/auth.repository.interface';
 
 export class LogoutUseCase {
-  constructor(private authRepository: AuthRepository) {}
+  constructor(private authRepository: IAuthRepository) {}
 
   async execute(): Promise<void> {
     await this.authRepository.logout();

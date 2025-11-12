@@ -1,13 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { LoginUseCase } from '../../application/use-cases/login.use-case';
-import { AuthApiRepository } from '../../api/auth-api.repository';
-import type { LoginCredentials } from '../../domain/types/auth.types';
 
-const repository = new AuthApiRepository();
-const loginUseCase = new LoginUseCase(repository);
+import { useRouter, useSearchParams } from 'next/navigation';
+
+import { LoginUseCase } from '../../application/use-cases/login.use-case';
+
+import { TYPES } from '@/core/di/types';
+import { container } from '@/core/di/container';
+
+import type { LoginCredentials } from '../../domain/types/auth.types';
 
 export function useLogin() {
   const [isLoading, setIsLoading] = useState(false);
@@ -20,6 +22,7 @@ export function useLogin() {
     setError('');
 
     try {
+      const loginUseCase = container.resolve<LoginUseCase>(TYPES.LoginUseCase);
       const user = await loginUseCase.execute(credentials);
 
       // Redirigir a la página que intentaba acceder o al dashboard

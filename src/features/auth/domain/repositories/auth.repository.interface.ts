@@ -1,10 +1,10 @@
-import type { User } from '../../domain/entities/user.entity';
+import type { User } from '../entities/user.entity';
 import type {
   SignupCredentials,
   LoginCredentials,
-} from '../../domain/types/auth.types';
+} from '../types/auth.types';
 
-export interface AuthRepository {
+export interface IAuthRepository {
   signup(credentials: SignupCredentials): Promise<User>;
   login(credentials: LoginCredentials): Promise<User>;
   logout(): Promise<void>;

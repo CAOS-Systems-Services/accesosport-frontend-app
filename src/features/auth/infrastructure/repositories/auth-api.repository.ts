@@ -1,16 +1,16 @@
 import axios, { type AxiosInstance } from 'axios';
 import Cookies from 'js-cookie';
 
-import type { AuthRepository } from '../application/repositories/auth.repository';
+import type { IAuthRepository } from '../../domain/repositories/auth.repository.interface';
 
-import { User } from '../domain/entities/user.entity';
+import { User } from '../../domain/entities/user.entity';
 import type {
   SignupCredentials,
   LoginCredentials,
   AuthResponse,
-} from '../domain/types/auth.types';
+} from '../../domain/types/auth.types';
 
-export class AuthApiRepository implements AuthRepository {
+export class AuthApiRepository implements IAuthRepository {
   private client: AxiosInstance;
 
   constructor(baseURL: string = 'http://localhost:8080') {

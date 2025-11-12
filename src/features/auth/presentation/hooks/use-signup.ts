@@ -4,14 +4,12 @@ import { useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import { AuthApiRepository } from '../../api/auth-api.repository';
-
 import { SignupUseCase } from '../../application/use-cases/signup.use-case';
 
-import type { SignupCredentials } from '../../domain/types/auth.types';
+import { TYPES } from '@/core/di/types';
+import { container } from '@/core/di/container';
 
-const repository = new AuthApiRepository();
-const signupUseCase = new SignupUseCase(repository);
+import type { SignupCredentials } from '../../domain/types/auth.types';
 
 export function useSignup() {
   const [isLoading, setIsLoading] = useState(false);
@@ -23,7 +21,8 @@ export function useSignup() {
     setError('');
 
     try {
-      const user = await signupUseCase.execute(credentials);
+      const signUpUseCase = container.resolve<SignupUseCase>(TYPES.SignUpUseCase);
+      const user = await signUpUseCase.execute(credentials);
 
       // Redirigir al dashboard
       router.push('/');
